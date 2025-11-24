@@ -1,0 +1,337 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Agriculture Assistant</title>
+
+    <style>
+    /* ------------------------------------------------------- */
+    /* ROOT COLORS */
+    /* ------------------------------------------------------- */
+    :root {
+        --primary: #3fa34d;
+        --primary-dark: #2d7f3a;
+        --bg: #f1f9f1;
+        --card-bg: #ffffff;
+        --text-dark: #1d351d;
+        --light-green: #e9f7e9;
+        --shadow: rgba(0,0,0,0.12);
+    }
+
+    /* ------------------------------------------------------- */
+    /* GLOBAL RESET */
+    /* ------------------------------------------------------- */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: "Segoe UI", Arial, sans-serif;
+        background: var(--bg);
+        color: var(--text-dark);
+        line-height: 1.6;
+        overflow-x: hidden;
+    }
+
+    /* ------------------------------------------------------- */
+    /* HEADER */
+    /* ------------------------------------------------------- */
+    header {
+        background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+        color: #fff;
+        text-align: center;
+        padding: 25px 0;
+        font-size: 32px;
+        font-weight: 700;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.25);
+    }
+
+    /* ------------------------------------------------------- */
+    /* HERO SECTION */
+    /* ------------------------------------------------------- */
+    .hero {
+        background: url('https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=1400&q=60')
+                    center/cover no-repeat;
+        padding: 110px 20px;
+        text-align: center;
+        position: relative;
+        color: #fff;
+    }
+
+    .hero::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(0,0,0,0.45);
+    }
+
+    .hero-content {
+        position: relative;
+        max-width: 850px;
+        margin: 0 auto;
+        z-index: 1;
+    }
+
+    .hero-content h1 {
+        font-size: 48px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        text-shadow: 0 4px 10px rgba(0,0,0,0.6);
+    }
+
+    .hero-content p {
+        font-size: 20px;
+        text-shadow: 0 3px 7px rgba(0,0,0,0.6);
+    }
+
+    /* ------------------------------------------------------- */
+    /* FEATURES SECTION */
+    /* ------------------------------------------------------- */
+    .section {
+        padding: 60px 20px;
+        max-width: 1250px;
+        margin: 0 auto;
+    }
+
+    .section-title {
+        text-align: center;
+        font-size: 30px;
+        color: var(--primary-dark);
+        margin-bottom: 30px;
+        font-weight: 700;
+    }
+
+    .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 25px;
+    }
+
+    .feature-box {
+        background: var(--card-bg);
+        padding: 25px;
+        border-radius: 16px;
+        box-shadow: 0 6px 16px var(--shadow);
+        text-align: center;
+    }
+
+    .feature-box h3 {
+        color: var(--primary);
+        margin-bottom: 10px;
+    }
+
+    /* ------------------------------------------------------- */
+    /* MAIN GRID */
+    /* ------------------------------------------------------- */
+    .main-grid {
+        max-width: 1250px;
+        margin: 60px auto;
+        padding: 0 20px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+        gap: 40px;
+    }
+
+    .card {
+        background: var(--card-bg);
+        padding: 30px;
+        border-radius: 18px;
+        box-shadow: 0 8px 18px var(--shadow);
+    }
+
+    .card h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        font-size: 26px;
+        color: var(--primary-dark);
+    }
+
+    /* ------------------------------------------------------- */
+    /* FORMS */
+    /* ------------------------------------------------------- */
+    form {
+        display: grid;
+        gap: 15px;
+    }
+
+    label {
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    input,
+    select {
+        width: 100%;
+        padding: 11px 12px;
+        border-radius: 8px;
+        border: 1px solid #d0e5d0;
+        background: #fafffa;
+        font-size: 15px;
+    }
+
+    button {
+        width: 100%;
+        padding: 13px;
+        background: var(--primary);
+        color: white;
+        font-size: 17px;
+        font-weight: 600;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: var(--primary-dark);
+    }
+
+    /* ------------------------------------------------------- */
+    /* RESULT BOX (SHOW DETECTED/PREDICTED TEXT HERE) */
+    /* ------------------------------------------------------- */
+    .result-box {
+        margin-top: 25px;
+        padding: 18px;
+        background: var(--light-green);
+        border-left: 6px solid var(--primary);
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    }
+
+    .result-box h3 {
+        color: var(--primary-dark);
+        margin-bottom: 5px;
+    }
+
+    .result-box p {
+        font-size: 15px;
+        color: #1b2e1b;
+    }
+
+    /* ------------------------------------------------------- */
+    /* FOOTER */
+    /* ------------------------------------------------------- */
+    footer {
+        background: var(--primary-dark);
+        color: #fff;
+        text-align: center;
+        padding: 18px;
+        margin-top: 40px;
+    }
+    </style>
+    </head>
+
+    <body>
+
+    <header>Smart Agriculture Assistant</header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>AI-Powered Crop Prediction & Disease Detection</h1>
+            <p>Enter soil details and upload images to get accurate crop recommendations and plant health insights.</p>
+        </div>
+    </section>
+
+    <!-- FEATURES SECTION -->
+    <section class="section">
+        <h2 class="section-title">Why This System Helps Farmers</h2>
+
+        <div class="feature-grid">
+            <div class="feature-box">
+                <h3>🌱 Smart Crop Prediction</h3>
+                <p>Predict the best crop based on soil nutrients, climate and environmental conditions.</p>
+            </div>
+
+            <div class="feature-box">
+                <h3>🍂 Disease Detection</h3>
+                <p>Upload a crop leaf and get disease information when integrated with AI.</p>
+            </div>
+
+            <div class="feature-box">
+                <h3>📈 Higher Productivity</h3>
+                <p>Better suggestions and early disease prevention lead to increased yield.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN GRID -->
+    <section class="main-grid">
+
+        <!-- CROP PREDICTION CARD -->
+        <div class="card">
+            <h2>🌾 Crop Prediction Form</h2>
+
+            <form action = "/text-data#crop-result" method = "POST">
+            
+
+                <label>Soil pH</label>
+                <input type="number" placeholder="Enter soil pH" name = "ph">
+
+                <label>Nitrogen (N)</label>
+                <input type="number" placeholder="Nitrogen value" name = "nitro">
+
+                <label>Phosphorus (P)</label>
+                <input type="number" placeholder="Phosphorus value" name = "pho">
+
+                <label>Potassium (K)</label>
+                <input type="number" placeholder="Potassium value" name = "ko">
+
+
+                <label>Temperature (°C)</label>
+                <input type="number" placeholder="Enter temperature" name = "temp">
+
+                <label>Humidity (%)</label>
+                <input type="number" placeholder="Enter humidity" name = "humi">
+
+                <label>Rainfall (mm)</label>
+                <input type="number" placeholder="Enter rainfall" name = "rain">
+
+            
+
+                <button type="submit" value="submit">Predict Crop</button>
+            </form>
+
+            <!-- CROP RESULT BOX (PRINT CROP RESULT HERE) -->
+            <div class="result-box">
+                <h3>Prediction Result:</h3>
+                <p id="crop-result">
+                    {% if answer %}
+                    {{ answer }}
+                    {% endif %}
+                </p>
+            </div>
+        </div>
+
+        <!-- DISEASE DETECTION CARD -->
+        <form action="/image-data#disease-result" method="POST" enctype="multipart/form-data">
+        <div class="card">
+            <h2>🍃 Disease Detection</h2>
+
+            <p><b>Upload a leaf image</b> to detect possible plant diseases.</p>
+
+            <label>Upload Leaf Image</label>
+            <input type="file" accept="image/*" name="image">
+
+            <button style="margin-top: 12px;">Detect Disease</button>
+
+            <div class="result-box">
+                <h3>Disease Detection Result:</h3>
+                <p id="disease-result">
+                    {% if detect %}
+                    {{ detect }}
+                    {% endif %}
+                </p>
+            </div>
+        </div>
+    </form>
+    </section>
+
+    <footer>
+        © 2025 Smart Agriculture Assistant — ❤️ with Akash and Built for Farmers
+    </footer>
+
+    </body>
+    </html>

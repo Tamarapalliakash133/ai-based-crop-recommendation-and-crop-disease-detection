@@ -1,0 +1,9 @@
+numpy
+pandas
+pickle
+warnings
+scikit-learn
+tensorflow
+flask
+Pillow
+xgboostss
